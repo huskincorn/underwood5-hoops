@@ -109,7 +109,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 
 <section class="band" id="log"><div class="wrap">
   <h2>Schedule &amp; game log</h2>
-  <p class="meta" style="margin-top:-6px">Swipe the table sideways on a phone. * = Western Iowa Conference game. Tip times are as listed unless marked confirmed.</p>
+  <p class="meta" style="margin-top:-6px">Swipe the table sideways on a phone. * = Western Iowa Conference game, @ = away. Schedule, times and gyms from Bound; where MaxPreps differed, the game card says so.</p>
   <div class="scroll"><table id="tbl"></table></div>
   <div class="cards" id="cards"></div>
 </div></section>
@@ -132,7 +132,8 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
   <ul class="src">
     <li><a href="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/underwood/v">Bound / IGHSAU: Underwood girls varsity</a><span>Team page with schedule, results and stats. Primary source for her counting stats.</span></li>
     <li><a href="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/comps/h202604060321557354e006992102849/stats">Bound box score: Lewis Central, Nov 30</a><span>Game box score for the opener.</span></li>
-    <li><a href="https://www.maxpreps.com/ia/underwood/underwood-eagles/basketball/girls/schedule/">MaxPreps: Underwood girls schedule</a><span>Schedule source (last updated Nov 24, 2026).</span></li>
+    <li><a href="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/underwood/v/schedule">Bound: Underwood girls schedule</a><span>Schedule source: dates, times and gyms (checked Dec 1, 2026).</span></li>
+    <li><a href="https://www.maxpreps.com/ia/underwood/underwood-eagles/basketball/girls/schedule/">MaxPreps: Underwood girls schedule</a><span>Second schedule listing (last updated Nov 24, 2026).</span></li>
     <li><a href="https://fan.hudl.com/usa/ia/underwood/organization/20371/underwood-high-school/team/94623/girls-varsity-basketball/schedule">Hudl: Underwood girls varsity schedule</a><span>Broadcast listings. Streams are usually pay-per-view; not a box score.</span></li>
     <li><a href="https://fan.hudl.com/usa/ia/underwood/organization/20371/underwood-high-school">Hudl: Underwood High School highlights</a><span>Free game recaps, usually posted the night of or the morning after a game.</span></li>
     <li><a href="https://nonpareilonline.com/sports/high-school/basketball/girls/">The Nonpareil: high school girls basketball</a><span>Game stories.</span></li>
@@ -168,13 +169,13 @@ One-line caption (what happens in the clip):</pre>
 </div></section>
 </main>
 
-<footer><div class="wrap">Updated Tue Dec 1, 2026, 10:15 AM CT. Not an official school site. Figures only from the sources listed.</div></footer>
+<footer><div class="wrap">Updated Tue Dec 1, 2026, 11:20 AM CT. Not an official school site. Figures only from the sources listed.</div></footer>
 
 <script>
 {
 const BOUND="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/comps/h202604060321557354e006992102849/stats";
 const AS_OF="Tue Dec 1, 2026, morning CT";
-// Schedule: MaxPreps (updated Nov 24, 2026). site = what MaxPreps lists unless noted.
+// Schedule: Bound team schedule (checked Dec 1, 2026). at:true = away. Differences from MaxPreps noted.
 const S=[
  {d:"2026-11-30",tip:"6:00 PM",tipOk:true,opp:"Lewis Central",conf:false,site:"Home (Underwood), confirmed",
   final:{us:23,them:36},
@@ -182,33 +183,33 @@ const S=[
   team:"Underwood team box: 9/39 FG, 0/7 3P, 5/12 FT, 41 REB (12 off, 29 def), 5 AST, 5 STL, 2 BLK, 8 DEFL, 23 TO, 9 FL. Her 16 rebounds were 16 of the team's 41.",
   notes:["Varsity was the first game of the night.","Her 12 points match The Nonpareil's game report, which noted her scoring as a positive sign for the Eagles."],
   src:[["Bound box score",BOUND],["Final posted by @EagleActivities (7:20 PM CT)","https://x.com/EagleActivities/status/2127573419458003451"]]},
- {d:"2026-12-01",tip:"6:00 PM",opp:"AHSTW",conf:true,site:"Site TBD: MaxPreps lists home; Hudl lists away at AHSTW",extra:"Hudl broadcast listed (pay-per-view), stream start 5:50 PM CT. Hudl still lists this as away at AHSTW (checked Dec 1)."},
- {d:"2026-12-04",tip:"6:00 PM",opp:"Treynor",conf:true,site:"MaxPreps lists home; Hudl now lists home too (checked Dec 1). An earlier Hudl listing said away.",extra:"Hudl lists a 5:50 PM CT stream start."},
- {d:"2026-12-08",tip:"6:00 PM",opp:"Missouri Valley",conf:true,site:"MaxPreps lists away"},
- {d:"2026-12-11",tip:"6:00 PM",opp:"South Shenandoah",conf:false,site:"MaxPreps lists away"},
- {d:"2026-12-18",tip:"6:00 PM",opp:"Tri-Center",conf:true,site:"MaxPreps lists home"},
- {d:"2026-12-22",tip:"6:00 PM",opp:"Riverside",conf:true,site:"MaxPreps lists away"},
- {d:"2027-01-02",tip:"3:00 PM",opp:"Lincoln",conf:false,site:"MaxPreps lists away"},
- {d:"2027-01-05",tip:"6:00 PM",opp:"Logan-Magnolia",conf:true,site:"MaxPreps lists home"},
- {d:"2027-01-08",tip:"6:00 PM",opp:"Red Oak",conf:false,site:"MaxPreps lists away"},
- {d:"2027-01-12",tip:"6:00 PM",opp:"AHSTW",conf:true,site:"MaxPreps lists away"},
- {d:"2027-01-15",tip:"6:00 PM",opp:"Treynor",conf:true,site:"MaxPreps lists away"},
- {d:"2027-01-19",tip:"6:00 PM",opp:"Missouri Valley",conf:true,site:"MaxPreps lists home"},
- {d:"2027-01-22",tip:"6:00 PM",opp:"South Shenandoah",conf:false,site:"MaxPreps lists home"},
- {d:"2027-01-23",tip:"1:00 PM",opp:"Harlan",conf:false,site:"MaxPreps lists home"},
- {d:"2027-01-25",tip:"7:15 PM",opp:"Westwood",conf:false,site:"MaxPreps lists home"},
- {d:"2027-01-29",tip:"6:00 PM",opp:"Tri-Center",conf:true,site:"MaxPreps lists away"},
- {d:"2027-02-02",tip:"6:00 PM",opp:"Riverside",conf:true,site:"MaxPreps lists home"},
- {d:"2027-02-05",tip:"6:00 PM",opp:"Logan-Magnolia",conf:true,site:"MaxPreps lists away"},
- {d:"2027-02-06",tip:"1:00 PM or 5:00 PM",opp:"Emmetsburg",conf:false,site:"MaxPreps lists home",extra:"Two times listed (1:00 PM and 5:00 PM); neither confirmed."},
- {d:"2027-02-09",tip:"6:00 PM",opp:"Red Oak",conf:false,site:"MaxPreps lists home"}
+ {d:"2026-12-01",tip:"6:00 PM",opp:"AHSTW",conf:true,at:true,site:"Bound: AHSTW Community School HS Gym (away). Hudl also lists away; MaxPreps listed home.",extra:"Hudl broadcast listed (pay-per-view), stream start 5:50 PM CT."},
+ {d:"2026-12-04",tip:"6:00 PM",opp:"Treynor",conf:true,site:"Bound: Underwood High School Main Gym (home). MaxPreps and Hudl also list home.",extra:"Hudl lists a 5:50 PM CT stream start."},
+ {d:"2026-12-08",tip:"6:00 PM",opp:"Missouri Valley",conf:true,at:true,site:"Bound: Missouri Valley High School (away)"},
+ {d:"2026-12-11",tip:"6:00 PM",opp:"Shenandoah",conf:true,at:true,site:"Bound: Shenandoah High School gym (away)",extra:"Bound lists Shenandoah as a conference game; MaxPreps listed \"South Shenandoah,\" non-conference."},
+ {d:"2026-12-18",tip:"6:00 PM",opp:"Tri-Center",conf:true,site:"Bound: Underwood High School Main Gym (home)"},
+ {d:"2026-12-22",tip:"6:00 PM",opp:"Riverside",conf:true,at:true,site:"Bound: Riverside High School (away)"},
+ {d:"2027-01-02",tip:"3:00 PM",opp:"Council Bluffs Lincoln",conf:false,at:true,site:"Bound: Abraham Lincoln High School Fieldhouse (away)"},
+ {d:"2027-01-05",tip:"6:00 PM",opp:"Logan-Magnolia",conf:true,site:"Bound: Underwood High School Main Gym (home)"},
+ {d:"2027-01-08",tip:"6:00 PM",opp:"Red Oak",conf:true,at:true,site:"Bound: Red Oak Jr.-Sr. High School Orange Gym (away)",extra:"Bound marks this a conference game; MaxPreps listed non-conference."},
+ {d:"2027-01-12",tip:"6:00 PM",opp:"AHSTW",conf:true,site:"Bound: Underwood High School Main Gym (home). MaxPreps listed away."},
+ {d:"2027-01-15",tip:"6:00 PM",opp:"Treynor",conf:true,at:true,site:"Bound: Treynor Community School West Gym (away)"},
+ {d:"2027-01-19",tip:"6:00 PM",opp:"Missouri Valley",conf:true,site:"Bound: Underwood High School (home)"},
+ {d:"2027-01-22",tip:"6:00 PM",opp:"Shenandoah",conf:true,site:"Bound: Underwood High School Main Gym (home)",extra:"MaxPreps listed \"South Shenandoah,\" non-conference."},
+ {d:"2027-01-23",tip:"1:00 PM",opp:"Harlan",conf:false,site:"Bound: Underwood High School Main Gym (home)"},
+ {d:"2027-01-25",tip:"7:15 PM",opp:"Westwood",conf:false,at:true,site:"Bound: Westwood Community School Main Gym (away). MaxPreps listed home."},
+ {d:"2027-01-29",tip:"6:00 PM",opp:"Tri-Center",conf:true,at:true,site:"Bound: Tri-Center High School (away)"},
+ {d:"2027-02-02",tip:"6:00 PM",opp:"Riverside",conf:true,site:"Bound: Underwood High School Main Gym (home)"},
+ {d:"2027-02-05",tip:"7:30 PM",opp:"Logan-Magnolia",conf:true,at:true,site:"Bound: Logan-Magnolia Panther Dome (away)",extra:"Bound note: JV girls playing 2 quarters. MaxPreps listed 6:00 PM."},
+ {d:"2027-02-06",tip:"1:00 PM",opp:"Emmetsburg",conf:false,site:"Bound: Buena Vista University (Underwood listed as home team). MaxPreps listed Underwood.",extra:"MaxPreps listed 1:00 PM and 5:00 PM; Bound lists 1:00 PM."},
+ {d:"2027-02-09",tip:"6:00 PM",opp:"Red Oak",conf:true,site:"Bound: Underwood High School Main Gym (home)",extra:"Bound marks this a conference game; MaxPreps listed non-conference."}
 ];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
 const fd=s=>{const t=pd(s);return DOW[t.getUTCDay()]+" "+MON[t.getUTCMonth()]+" "+t.getUTCDate()};
-const tipTxt=g=>g.tip+" CT"+(g.tipOk?" (confirmed)":" (listed)");
+const tipTxt=g=>g.tip+" CT"+(g.tipOk?" (confirmed)":" (Bound listed)");const va=g=>g.at?"at":"vs";
 const B='<span class="blank">not logged</span>';
 const blank=v=>v===undefined||v===null||v==="";
 const pct=(m,a)=>a?(100*m/a).toFixed(1)+"%":"—";
@@ -246,7 +247,7 @@ $("wkTitle").textContent="This week · "+fd(iso(mon))+" – "+fd(iso(sun));
 const wk=S.filter(g=>g.d>=iso(mon)&&g.d<=iso(sun));
 const lineTxt=l=>`${l.PTS} PTS, ${l.REB} REB (${l.ORB} off, ${l.DRB} def), ${l.FGM}/${l.FGA} FG, ${l.MIN} MIN`;
 $("wk").innerHTML=wk.length?wk.map(g=>{const p=fd(g.d).split(" ");return `<li><div class="d">${p[1]} ${p[2]}<small>${p[0]}</small></div><div>
- <div class="o">vs ${esc(g.opp)}</div>
+ <div class="o">${va(g)} ${esc(g.opp)}</div>
  <div><span class="tag ${g.conf?"c":""}">${g.conf?"WIC":"Non-conf"}</span>${g.final?`<span class="tag l">${esc(res(g))}</span>`:""}</div>
  <div class="meta">${esc(tipTxt(g))} · ${esc(g.site)}</div>
  <div class="meta">${g.line?"Her line: "+esc(lineTxt(g.line)):(g.d<todayCT?"Result and her line not logged yet.":g.d===todayCT?"Today. Not played yet as of this update.":"Upcoming.")}</div>
@@ -256,14 +257,14 @@ $("wk").innerHTML=wk.length?wk.map(g=>{const p=fd(g.d).split(" ");return `<li><d
 const K=[["MIN"],["PTS"],["REB"],["ORB"],["DRB"],["FG","FGM","FGA"],["3P","TPM","TPA"],["FT","FTM","FTA"],["AST"],["STL"],["BLK"],["DEFL"],["TO"],["FL"]];
 const v=(l,k)=>{if(!l)return"";if(k.length===3)return blank(l[k[1]])||blank(l[k[2]])?"":l[k[1]]+"/"+l[k[2]];return blank(l[k[0]])?"":l[k[0]]};
 $("tbl").innerHTML=`<thead><tr><th>Date</th><th>Opponent</th><th>Tip (CT)</th><th>Result</th>${K.map(k=>`<th>${k[0]}</th>`).join("")}</tr></thead><tbody>`+
- S.map(g=>`<tr class="${!g.final&&g.d<todayCT?"past-unlogged":""}"><td>${fd(g.d)}</td><td class="opp">${esc(g.opp)}${g.conf?" *":""}</td><td>${esc(g.tip)}${g.tipOk?"":" <span class='meta'>listed</span>"}</td><td>${esc(res(g))}</td>${K.map(k=>`<td>${esc(v(g.line,k))}</td>`).join("")}</tr>`).join("")+
+ S.map(g=>`<tr class="${!g.final&&g.d<todayCT?"past-unlogged":""}"><td>${fd(g.d)}</td><td class="opp">${g.at?"@ ":""}${esc(g.opp)}${g.conf?" *":""}</td><td>${esc(g.tip)}${g.tipOk?"":" <span class='meta'>listed</span>"}</td><td>${esc(res(g))}</td>${K.map(k=>`<td>${esc(v(g.line,k))}</td>`).join("")}</tr>`).join("")+
  (L.length?`<tr><td colspan="4"><strong>Season (logged games)</strong></td>${K.map(k=>`<td><strong>${k.length===3?sum(k[1])+"/"+sum(k[2]):sum(k[0])}</strong></td>`).join("")}</tr>`:"")+"</tbody>";
 
 // ---- cards
 const dlk=[["MIN","MIN"],["PTS","PTS"],["REB","REB"],["ORB","ORB"],["DRB","DRB"],["FG","FG"],["3P","3P"],["FT","FT"],["AST","AST"],["STL","STL"],["BLK","BLK"],["DEFL","DEFL"],["TO","TO"],["FL","FL"],["+/-","PM"]];
 const cv=(l,k)=>k==="FG"?l.FGM+"/"+l.FGA:k==="3P"?l.TPM+"/"+l.TPA:k==="FT"?l.FTM+"/"+l.FTA:(k==="PM"&&l.PM>0?"+":"")+l[k];
 $("cards").innerHTML=S.map(g=>{
- const head=`<span class="tag ${g.conf?"c":""}">${g.conf?"WIC":"Non-conf"}</span><h3>vs ${esc(g.opp)}</h3><div class="meta">${fd(g.d)} · ${esc(tipTxt(g))}</div><div class="meta">${esc(g.site)}</div>`;
+ const head=`<span class="tag ${g.conf?"c":""}">${g.conf?"WIC":"Non-conf"}</span><h3>${va(g)} ${esc(g.opp)}</h3><div class="meta">${fd(g.d)} · ${esc(tipTxt(g))}</div><div class="meta">${esc(g.site)}</div>`;
  if(g.final)return `<article class="card played">${head}<div class="fin">${esc(res(g))}</div>
   ${g.line?`<dl>${dlk.map(([a,k])=>`<div><dt>${a}</dt><dd>${esc(cv(g.line,k))}</dd></div>`).join("")}</dl><div class="meta">FG ${pct(g.line.FGM,g.line.FGA)}. Her line from the Bound box.</div>`:`<div class="meta">Her line: not logged yet.</div>`}
   ${g.team?`<details><summary>Team context</summary><p class="meta">${esc(g.team)}</p></details>`:""}
