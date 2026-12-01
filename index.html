@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Paisley Longmeyer #5 · Season Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, factual, family-friendly program sheet
+   IDEA: a printed game-day program / scorebook page
+   PICTURE: the big snapshot stat line under the name, as on a scorebook header
+   COLOUR and TYPE: white sheet, deep eagle red, ink; Barlow Condensed numerals + Barlow body
+   LAYOUT: one column, phone first; table scrolls, cards stack under it */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121315);--sheet:light-dark(#f6f4f1,#1c1d20);--ink:light-dark(#17181b,#eeeef0);
+--mute:light-dark(#5d6067,#a6a9b0);--line:light-dark(#e2ded8,#2e3035);--red:light-dark(#9e1b2c,#ef6b7b);--redbg:light-dark(#9e1b2c,#5a1520);--on-red:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05}
+h1{font-size:clamp(38px,9vw,56px);margin:0;text-wrap:balance}
+h2{font-size:28px;margin:0 0 14px}
+a{color:var(--red);text-underline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(24px,4vw,44px) 0;border-top:1px solid var(--line)}
+header{background:var(--redbg);color:var(--on-red);padding:28px 0 26px}
+header .jersey{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(64px,16vw,104px);line-height:.85;opacity:.95;float:right;margin-left:12px}
+header p{margin:8px 0 0;font-size:17px}
+header .note{opacity:.9;font-size:15px;margin-top:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:12px}
+.asof{color:var(--mute);font-size:15px;margin:-6px 0 16px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.big div{background:var(--sheet);border-radius:10px;padding:14px 12px}
+.big .num{font-size:clamp(36px,9vw,52px);display:block}
+.big span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grid div{padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.grid b{display:block;font-family:"Barlow Condensed";font-size:24px;font-variant-numeric:tabular-nums}
+.grid small{color:var(--mute);font-size:13px}
+.blank{color:var(--mute);font-style:italic;font-weight:400}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wk .d{font-family:"Barlow Condensed";font-weight:700;font-size:22px;line-height:1.1}
+.wk .d small{display:block;font-size:15px;color:var(--mute);font-weight:600}
+.wk .o{font-weight:600;font-size:18px}
+.meta{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-right:6px;white-space:nowrap}
+.tag.c{border-color:var(--red);color:var(--red)}
+.tag.l{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:600;background:var(--sheet);position:sticky;top:0}
+th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}
+td.opp{font-weight:600}
+tr.past-unlogged td{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card.played{background:var(--sheet);border-color:transparent}
+.card h3{margin:2px 0 4px;font-size:20px}
+.card .fin{font-family:"Barlow Condensed";font-weight:700;font-size:26px;margin:6px 0}
+.card dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.card dl div{text-align:center}.card dt{font-size:12px;color:var(--mute)}.card dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.vid{position:relative;aspect-ratio:16/9;margin-top:10px;border-radius:8px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#hl{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.prose p{max-width:68ch}
+.src{list-style:none;padding:0;margin:0}
+.src li{padding:10px 0;border-bottom:1px solid var(--line)}
+.src li span{display:block;color:var(--mute);font-size:14px}
+pre{background:var(--sheet);border-radius:8px;padding:12px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.big{gap:6px}.big div{padding:12px 8px}.wk li{grid-template-columns:72px minmax(0,1fr)}table{font-size:14px}.card dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="jersey" aria-hidden="true">#5</div>
+  <h1>Paisley Longmeyer</h1>
+  <p>#5 · Underwood Eagles girls varsity basketball · 2026-27<br>Freshman · Class of 2030</p>
+  <p class="note">Season tracker. Stats are sourced. Blank means not logged yet.</p>
+</div></header>
+
+<main>
+<section class="band" id="snapshot" style="border-top:0"><div class="wrap">
+  <h2>Season snapshot</h2>
+  <p class="asof" id="asof"></p>
+  <div class="big" id="big"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="highlights"><div class="wrap">
+  <h2>Highlights</h2>
+  <p class="meta" style="margin-top:-6px">Short public clips for family and college coaches. Each link opens where the clip is posted. Captions say what's in the clip; the stats above come only from the box score.</p>
+  <div class="cards" id="hl" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band" id="week"><div class="wrap">
+  <h2 id="wkTitle">This week</h2>
+  <ul class="wk" id="wk"></ul>
+</div></section>
+
+<section class="band" id="log"><div class="wrap">
+  <h2>Schedule &amp; game log</h2>
+  <p class="meta" style="margin-top:-6px">Swipe the table sideways on a phone. * = Western Iowa Conference game. Tip times are as listed unless marked confirmed.</p>
+  <div class="scroll"><table id="tbl"></table></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band prose" id="read"><div class="wrap">
+  <h2>How to read the numbers</h2>
+  <p>Her counting stats come from the <strong>Bound / IGHSAU box score</strong>. When a newspaper reports a number, it is credited to that paper and shown beside the Bound figure, never in place of it. If two sources disagree, both are shown. Game film and auto-generated Hudl graphics are not used as a box score. A blank cell means not logged; a 0 means the box score recorded zero. Averages are recalculated from logged games only.</p>
+</div></section>
+
+<section class="band" id="coverage"><div class="wrap">
+  <h2>Public coverage</h2>
+  <ul class="src">
+    <li><a href="https://prepgirlshoops.com/player/paisley-longmeyer/">Prep Girls Hoops player profile</a><span>Nov 5, 2026: added to Prep Girls Hoops Iowa 2030 rankings coverage.</span></li>
+    <li><a href="https://prepgirlshoops.com/2026/11/2030-player-rankings-update-recruits-worth-keeping-an-eye-on/">“2030 Player Rankings Update: Recruits Worth Keeping An Eye On”</a><span>Jeremy Brooks, Prep Girls Hoops, Nov 16, 2026. Named among Iowa 2030 players to watch this winter. This is a watch list mention, not a numbered rank.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+  <h2>Sources we watch</h2>
+  <ul class="src">
+    <li><a href="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/underwood/v">Bound / IGHSAU: Underwood girls varsity</a><span>Team page with schedule, results and stats. Primary source for her counting stats.</span></li>
+    <li><a href="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/comps/h202604060321557354e006992102849/stats">Bound box score: Lewis Central, Nov 30</a><span>Game box score for the opener.</span></li>
+    <li><a href="https://www.maxpreps.com/ia/underwood/underwood-eagles/basketball/girls/schedule/">MaxPreps: Underwood girls schedule</a><span>Schedule source (last updated Nov 24, 2026).</span></li>
+    <li><a href="https://fan.hudl.com/usa/ia/underwood/organization/20371/underwood-high-school/team/94623/girls-varsity-basketball/schedule">Hudl: Underwood girls varsity schedule</a><span>Broadcast listings. Streams are usually pay-per-view; not a box score.</span></li>
+    <li><a href="https://fan.hudl.com/usa/ia/underwood/organization/20371/underwood-high-school">Hudl: Underwood High School highlights</a><span>Free game recaps, usually posted the night of or the morning after a game.</span></li>
+    <li><a href="https://nonpareilonline.com/sports/high-school/basketball/girls/">The Nonpareil: high school girls basketball</a><span>Game stories.</span></li>
+    <li><a href="https://www.kmaland.com/sports/">KMAland sports</a><span>Nightly roundups, often with top scorers.</span></li>
+    <li><a href="https://x.com/EagleActivities">@EagleActivities on X</a><span>Underwood activities; posts finals.</span></li>
+    <li><a href="https://x.com/theUgirlshoops">@theUgirlshoops on X</a><span>Underwood girls hoops; sometimes posts scores.</span></li>
+    <li><a href="https://www.maxpreps.com/ia/avoca/ahstw-vikings/basketball/girls/schedule/">AHSTW</a> · <a href="https://www.maxpreps.com/ia/treynor/treynor-cardinals/basketball/girls/schedule/">Treynor</a> MaxPreps schedules<span>Used to check sites and times.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="owner"><div class="wrap">
+  <details>
+    <summary>Add a game (for the page owner)</summary>
+    <p class="meta">There is no form here. Paste these fields into the next update request, filled from the box score. Leave a field blank if it wasn't logged.</p>
+    <pre id="tpl">Date:
+Opponent:
+Final (Underwood – Opponent):
+Site (only if confirmed):
+Bound box URL:
+MIN:  PTS:  REB:  ORB:  DRB:
+FG (made/att):  3P (made/att):  FT (made/att):
+AST:  STL:  BLK:  DEFL:  TO:  FL:
+Other source (paper / post + link):
+
+--- Highlight (optional) ---
+Clip link (public, not a paid Hudl replay):
+Posted by (team / school / her account / family):
+Game date + opponent (or "season reel"):
+One-line caption (what happens in the clip):</pre>
+    <p class="meta">Clips must be public and posted by the team, the school, her own account, or family with permission. Newspaper photos and paid full-game replays are linked from game cards, not added here.</p>
+    <button type="button" id="copy">Copy fields</button> <span class="meta" id="copied" aria-live="polite"></span>
+  </details>
+</div></section>
+</main>
+
+<footer><div class="wrap">Updated Tue Dec 1, 2026, 10:15 AM CT. Not an official school site. Figures only from the sources listed.</div></footer>
+
+<script>
+{
+const BOUND="https://www.gobound.com/ia/ighsau/girlsbasketball/2026-27/comps/h202604060321557354e006992102849/stats";
+const AS_OF="Tue Dec 1, 2026, morning CT";
+// Schedule: MaxPreps (updated Nov 24, 2026). site = what MaxPreps lists unless noted.
+const S=[
+ {d:"2026-11-30",tip:"6:00 PM",tipOk:true,opp:"Lewis Central",conf:false,site:"Home (Underwood), confirmed",
+  final:{us:23,them:36},
+  line:{MIN:33,PTS:12,REB:16,ORB:7,DRB:9,FGM:6,FGA:11,TPM:0,TPA:0,FTM:0,FTA:2,AST:0,STL:0,BLK:0,DEFL:3,TO:2,FL:2,PM:-13},
+  team:"Underwood team box: 9/39 FG, 0/7 3P, 5/12 FT, 41 REB (12 off, 29 def), 5 AST, 5 STL, 2 BLK, 8 DEFL, 23 TO, 9 FL. Her 16 rebounds were 16 of the team's 41.",
+  notes:["Varsity was the first game of the night.","Her 12 points match The Nonpareil's game report, which noted her scoring as a positive sign for the Eagles."],
+  src:[["Bound box score",BOUND],["Final posted by @EagleActivities (7:20 PM CT)","https://x.com/EagleActivities/status/2127573419458003451"]]},
+ {d:"2026-12-01",tip:"6:00 PM",opp:"AHSTW",conf:true,site:"Site TBD: MaxPreps lists home; Hudl lists away at AHSTW",extra:"Hudl broadcast listed (pay-per-view), stream start 5:50 PM CT. Hudl still lists this as away at AHSTW (checked Dec 1)."},
+ {d:"2026-12-04",tip:"6:00 PM",opp:"Treynor",conf:true,site:"MaxPreps lists home; Hudl now lists home too (checked Dec 1). An earlier Hudl listing said away.",extra:"Hudl lists a 5:50 PM CT stream start."},
+ {d:"2026-12-08",tip:"6:00 PM",opp:"Missouri Valley",conf:true,site:"MaxPreps lists away"},
+ {d:"2026-12-11",tip:"6:00 PM",opp:"South Shenandoah",conf:false,site:"MaxPreps lists away"},
+ {d:"2026-12-18",tip:"6:00 PM",opp:"Tri-Center",conf:true,site:"MaxPreps lists home"},
+ {d:"2026-12-22",tip:"6:00 PM",opp:"Riverside",conf:true,site:"MaxPreps lists away"},
+ {d:"2027-01-02",tip:"3:00 PM",opp:"Lincoln",conf:false,site:"MaxPreps lists away"},
+ {d:"2027-01-05",tip:"6:00 PM",opp:"Logan-Magnolia",conf:true,site:"MaxPreps lists home"},
+ {d:"2027-01-08",tip:"6:00 PM",opp:"Red Oak",conf:false,site:"MaxPreps lists away"},
+ {d:"2027-01-12",tip:"6:00 PM",opp:"AHSTW",conf:true,site:"MaxPreps lists away"},
+ {d:"2027-01-15",tip:"6:00 PM",opp:"Treynor",conf:true,site:"MaxPreps lists away"},
+ {d:"2027-01-19",tip:"6:00 PM",opp:"Missouri Valley",conf:true,site:"MaxPreps lists home"},
+ {d:"2027-01-22",tip:"6:00 PM",opp:"South Shenandoah",conf:false,site:"MaxPreps lists home"},
+ {d:"2027-01-23",tip:"1:00 PM",opp:"Harlan",conf:false,site:"MaxPreps lists home"},
+ {d:"2027-01-25",tip:"7:15 PM",opp:"Westwood",conf:false,site:"MaxPreps lists home"},
+ {d:"2027-01-29",tip:"6:00 PM",opp:"Tri-Center",conf:true,site:"MaxPreps lists away"},
+ {d:"2027-02-02",tip:"6:00 PM",opp:"Riverside",conf:true,site:"MaxPreps lists home"},
+ {d:"2027-02-05",tip:"6:00 PM",opp:"Logan-Magnolia",conf:true,site:"MaxPreps lists away"},
+ {d:"2027-02-06",tip:"1:00 PM or 5:00 PM",opp:"Emmetsburg",conf:false,site:"MaxPreps lists home",extra:"Two times listed (1:00 PM and 5:00 PM); neither confirmed."},
+ {d:"2027-02-09",tip:"6:00 PM",opp:"Red Oak",conf:false,site:"MaxPreps lists home"}
+];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+const fd=s=>{const t=pd(s);return DOW[t.getUTCDay()]+" "+MON[t.getUTCMonth()]+" "+t.getUTCDate()};
+const tipTxt=g=>g.tip+" CT"+(g.tipOk?" (confirmed)":" (listed)");
+const B='<span class="blank">not logged</span>';
+const blank=v=>v===undefined||v===null||v==="";
+const pct=(m,a)=>a?(100*m/a).toFixed(1)+"%":"—";
+const res=g=>g.final?(g.final.us>g.final.them?"W ":"L ")+g.final.us+"-"+g.final.them:"";
+
+// today in Central Time
+let todayCT;
+try{todayCT=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){todayCT="2026-12-01"}
+
+// ---- snapshot, computed from logged rows only
+const L=S.filter(g=>g.line);
+const R=S.filter(g=>g.final);
+const sum=k=>L.reduce((a,g)=>a+(blank(g.line[k])?0:g.line[k]),0);
+const logged=k=>L.filter(g=>!blank(g.line[k])).length;
+const avg=k=>logged(k)?(sum(k)/logged(k)).toFixed(1):"";
+const W=R.filter(g=>g.final.us>g.final.them).length;
+$("asof").textContent="As of "+AS_OF+" · "+L.length+" game"+(L.length===1?"":"s")+" logged · Team "+W+"-"+(R.length-W);
+$("big").innerHTML=L.length?[["PPG",avg("PTS")],["RPG",avg("REB")],["FG%",pct(sum("FGM"),sum("FGA"))]].map(([k,v])=>`<div><span class="num">${esc(v)}</span><span>${k}</span></div>`).join(""):"";
+const cell=(lbl,tot,per)=>`<div><small>${lbl}</small><b>${L.length?esc(tot):B}</b>${per?`<small>${esc(per)}</small>`:""}</div>`;
+const shot=(m,a)=>`${sum(m)}/${sum(a)}`;
+$("grid").innerHTML=[
+ cell("Games",L.length),cell("Team W-L",W+"-"+(R.length-W)),
+ cell("PTS",sum("PTS"),avg("PTS")+" per game"),cell("REB",sum("REB"),avg("REB")+" per game"),
+ cell("ORB / DRB",sum("ORB")+" / "+sum("DRB"),avg("ORB")+" / "+avg("DRB")+" per game"),
+ cell("FG",shot("FGM","FGA"),pct(sum("FGM"),sum("FGA"))),cell("3P",shot("TPM","TPA"),pct(sum("TPM"),sum("TPA"))),
+ cell("FT",shot("FTM","FTA"),pct(sum("FTM"),sum("FTA"))),cell("MIN",sum("MIN"),avg("MIN")+" per game"),
+ ...["AST","STL","BLK","DEFL","TO","FL"].map(k=>cell(k,sum(k),avg(k)+" per game"))
+].join("");
+
+// ---- this week (Mon–Sun, CT)
+const t=pd(todayCT),dow=(t.getUTCDay()+6)%7;
+const mon=new Date(t-dow*864e5),sun=new Date(+mon+6*864e5);
+const iso=x=>x.toISOString().slice(0,10);
+$("wkTitle").textContent="This week · "+fd(iso(mon))+" – "+fd(iso(sun));
+const wk=S.filter(g=>g.d>=iso(mon)&&g.d<=iso(sun));
+const lineTxt=l=>`${l.PTS} PTS, ${l.REB} REB (${l.ORB} off, ${l.DRB} def), ${l.FGM}/${l.FGA} FG, ${l.MIN} MIN`;
+$("wk").innerHTML=wk.length?wk.map(g=>{const p=fd(g.d).split(" ");return `<li><div class="d">${p[1]} ${p[2]}<small>${p[0]}</small></div><div>
+ <div class="o">vs ${esc(g.opp)}</div>
+ <div><span class="tag ${g.conf?"c":""}">${g.conf?"WIC":"Non-conf"}</span>${g.final?`<span class="tag l">${esc(res(g))}</span>`:""}</div>
+ <div class="meta">${esc(tipTxt(g))} · ${esc(g.site)}</div>
+ <div class="meta">${g.line?"Her line: "+esc(lineTxt(g.line)):(g.d<todayCT?"Result and her line not logged yet.":g.d===todayCT?"Today. Not played yet as of this update.":"Upcoming.")}</div>
+</div></li>`}).join(""):`<li><div class="meta" style="grid-column:1/-1">No games listed this week.</div></li>`;
+
+// ---- table
+const K=[["MIN"],["PTS"],["REB"],["ORB"],["DRB"],["FG","FGM","FGA"],["3P","TPM","TPA"],["FT","FTM","FTA"],["AST"],["STL"],["BLK"],["DEFL"],["TO"],["FL"]];
+const v=(l,k)=>{if(!l)return"";if(k.length===3)return blank(l[k[1]])||blank(l[k[2]])?"":l[k[1]]+"/"+l[k[2]];return blank(l[k[0]])?"":l[k[0]]};
+$("tbl").innerHTML=`<thead><tr><th>Date</th><th>Opponent</th><th>Tip (CT)</th><th>Result</th>${K.map(k=>`<th>${k[0]}</th>`).join("")}</tr></thead><tbody>`+
+ S.map(g=>`<tr class="${!g.final&&g.d<todayCT?"past-unlogged":""}"><td>${fd(g.d)}</td><td class="opp">${esc(g.opp)}${g.conf?" *":""}</td><td>${esc(g.tip)}${g.tipOk?"":" <span class='meta'>listed</span>"}</td><td>${esc(res(g))}</td>${K.map(k=>`<td>${esc(v(g.line,k))}</td>`).join("")}</tr>`).join("")+
+ (L.length?`<tr><td colspan="4"><strong>Season (logged games)</strong></td>${K.map(k=>`<td><strong>${k.length===3?sum(k[1])+"/"+sum(k[2]):sum(k[0])}</strong></td>`).join("")}</tr>`:"")+"</tbody>";
+
+// ---- cards
+const dlk=[["MIN","MIN"],["PTS","PTS"],["REB","REB"],["ORB","ORB"],["DRB","DRB"],["FG","FG"],["3P","3P"],["FT","FT"],["AST","AST"],["STL","STL"],["BLK","BLK"],["DEFL","DEFL"],["TO","TO"],["FL","FL"],["+/-","PM"]];
+const cv=(l,k)=>k==="FG"?l.FGM+"/"+l.FGA:k==="3P"?l.TPM+"/"+l.TPA:k==="FT"?l.FTM+"/"+l.FTA:(k==="PM"&&l.PM>0?"+":"")+l[k];
+$("cards").innerHTML=S.map(g=>{
+ const head=`<span class="tag ${g.conf?"c":""}">${g.conf?"WIC":"Non-conf"}</span><h3>vs ${esc(g.opp)}</h3><div class="meta">${fd(g.d)} · ${esc(tipTxt(g))}</div><div class="meta">${esc(g.site)}</div>`;
+ if(g.final)return `<article class="card played">${head}<div class="fin">${esc(res(g))}</div>
+  ${g.line?`<dl>${dlk.map(([a,k])=>`<div><dt>${a}</dt><dd>${esc(cv(g.line,k))}</dd></div>`).join("")}</dl><div class="meta">FG ${pct(g.line.FGM,g.line.FGA)}. Her line from the Bound box.</div>`:`<div class="meta">Her line: not logged yet.</div>`}
+  ${g.team?`<details><summary>Team context</summary><p class="meta">${esc(g.team)}</p></details>`:""}
+  <ul>${(g.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}${g.src.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join("")}</ul></article>`;
+ return `<article class="card">${head}${g.extra?`<div class="meta">${esc(g.extra)}</div>`:""}<div class="meta" style="margin-top:6px">${g.d<todayCT?"Result not logged yet.":"Upcoming."}</div></article>`;
+}).join("");
+
+// ---- highlights: add entries here. kind: "Game clip" or "Season reel".
+// {d:"2026-12-04",opp:"Treynor",kind:"Game clip",title:"...",url:"https://...",host:"YouTube",by:"Underwood girls hoops"}
+const H=[
+ {d:"2026-11-30",opp:"Lewis Central",kind:"Game recap",title:"Underwood vs Lewis Central · Game Recap (2:12)",url:"https://fan.hudl.com/usa/ia/underwood/organization/20371/underwood-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2YjBlOWY4NTBhNDY3ZmU0MzAwNzk2MTg%3D&ot=TEAM&oi=94623",host:"Hudl (free to watch)",by:"Underwood girls varsity",embed:"https://www.hudl.com/embed/video/2/94623/6b0e9f850a467fe430079618",note:"Team recap of the whole game, not a reel of her plays."}
+];
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+$("hl").innerHTML=H.length?H.slice().sort((a,b)=>(b.d||"").localeCompare(a.d||"")).map(h=>{const u=safeUrl(h.url);return `<article class="card"><span class="tag">${esc(h.kind||"Game clip")}</span>
+ <h3>${esc(h.title)}</h3><div class="meta">${h.d?fd(h.d):""}${h.opp?" · vs "+esc(h.opp):""}</div>
+ <div class="meta">Posted by ${esc(h.by||"—")}${h.host?" on "+esc(h.host):""}</div>
+ ${h.note?`<div class="meta">${esc(h.note)}</div>`:""}
+ ${/^https:\/\/www\.hudl\.com\/embed\//.test(h.embed||"")?`<div class="vid"><iframe src="${esc(h.embed)}" title="${esc(h.title)}" loading="lazy" allowfullscreen></iframe></div>`:""}
+ ${u?`<p style="margin:10px 0 0"><a href="${esc(u)}">Open on Hudl ↗</a></p>`:""}</article>`}).join("")
+ :`<div class="card" style="grid-column:1/-1"><h3>No clips added yet</h3><p class="meta" style="margin:4px 0 0">Public clips will appear here, newest first, as they're posted.</p></div>`;
+
+// ---- copy
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("tpl").textContent);$("copied").textContent="Copied."}catch(e){$("copied").textContent="Copy blocked; select the text above instead."}});
+}
+</script>
+</body>
+</html>
